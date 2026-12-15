@@ -1,0 +1,105 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"jsonFile" : "directory-.-Debug-d0094a50bb2071803777.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "OS_Chat_System",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "OSChatGUI::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-OSChatGUI-Debug-a5aed6f2cb415f9b8d9b.json",
+					"name" : "OSChatGUI",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "OSChatGUI_autogen::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-OSChatGUI_autogen-Debug-e2f85560e12a85d05f13.json",
+					"name" : "OSChatGUI_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "OSChatGUI_autogen_timestamp_deps::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-OSChatGUI_autogen_timestamp_deps-Debug-42a8ac8f258bf2406e99.json",
+					"name" : "OSChatGUI_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "OSChatTests::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-OSChatTests-Debug-aa2250a28bfa548b5a32.json",
+					"name" : "OSChatTests",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "OSChatTests_autogen::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-OSChatTests_autogen-Debug-73f7dc667475b6462a87.json",
+					"name" : "OSChatTests_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "OSChatTests_autogen_timestamp_deps::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-OSChatTests_autogen_timestamp_deps-Debug-a274c0b8a83975dcad7d.json",
+					"name" : "OSChatTests_autogen_timestamp_deps",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "C:/Users/nicee/OneDrive/Desktop/os_chat-main/build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug",
+		"source" : "C:/Users/nicee/OneDrive/Desktop/os_chat-main"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 7
+	}
+}
