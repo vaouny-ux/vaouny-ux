@@ -1,8 +1,0 @@
-build/
-build-*/
-dist/
-CMakeLists.txt.user
-*.user
-*.autosave
-.DS_Store
-Thumbs.db
