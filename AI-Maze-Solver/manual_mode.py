@@ -78,50 +78,48 @@ class ManualAnimator:
         self._visited_cells = {self.start_cell}
         self.canvas.delete("manual_overlay")
 
-
     def handle_key(self, event):
-         if not self._active or not self._running:
+        if not self._active or not self._running:
             return
 
-         key = event.keysym
-         if key not in self._directions:
+        key = event.keysym
+        if key not in self._directions:
             return
 
-         self._pressed_keys.clear()
-         self._pressed_keys.add(key)
+        self._pressed_keys.clear()
+        self._pressed_keys.add(key)
 
-         if self._job is None:
+        if self._job is None:
             self._start_next_move()
 
-         return "break"
-
+        return "break"
 
     def _start_next_move(self):
-         if not self._active or not self._running or self._job is not None:
+        if not self._active or not self._running or self._job is not None:
             return
 
-         if not self._pressed_keys:
+        if not self._pressed_keys:
             return
 
-         key = next(iter(self._pressed_keys))
-         dr, dc = self._directions[key]
+        key = next(iter(self._pressed_keys))
+        dr, dc = self._directions[key]
 
-         row, col = self._player_cell
-         next_cell = (row + dr, col + dc)
+        row, col = self._player_cell
+        next_cell = (row + dr, col + dc)
 
-         if not self._is_walkable(next_cell):
+        if not self._is_walkable(next_cell):
             return
 
-         self._from_cell = self._player_cell
-         self._to_cell = next_cell
-         self._frame = 0
-         self._moves += 1
-         self._job = "starting"
-         self._animate_step()
+        self._from_cell = self._player_cell
+        self._to_cell = next_cell
+        self._frame = 0
+        self._moves += 1
+        self._job = "starting"
+        self._animate_step()
 
     def _continue_movement(self):
-         self._job = None
-         self._start_next_move()
+        self._job = None
+        self._start_next_move()
 
     def release_key(self, event):
         self._pressed_keys.discard(event.keysym)
@@ -184,8 +182,6 @@ class ManualAnimator:
 
     def draw_overlay(self):
         self.canvas.delete("manual_overlay")
-        if not self._active:
-            return
 
         maze_x, maze_y, cell_size = self.get_layout()
         old_row, old_col = self._from_cell
@@ -194,8 +190,14 @@ class ManualAnimator:
 
         col = old_col + (new_col - old_col) * progress
         row = old_row + (new_row - old_row) * progress
+
         center_x = maze_x + col * cell_size + cell_size / 2
         center_y = maze_y + row * cell_size + cell_size / 2
+
+        # Keep the bunny at the same starting position used in AI Mode.
+        if self._player_cell == self.start_cell and self._frame == 0:
+            center_x = maze_x - 12
+
         radius = max(4, cell_size * 0.43)
 
         self.canvas.create_oval(
